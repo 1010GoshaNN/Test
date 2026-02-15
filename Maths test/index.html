@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 10px;
+      background: -webkit-linear-gradient(90deg, #8ca2f1,#b293db,#f396c9,#fac53f,#f23e42);
+      background: linear-gradient(90deg, #8ca2f1,#b293db,#f396c9,#fac53f,#f23e42);
+      color: #333;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+      text-align: center;
+    }
+    .question1 {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+     .question2 {
+       margin-bottom: 20px;
+       padding: 15px;
+       background: #fff;
+       border-radius: 8px;
+       box-shadow: 0 2px 6px rgba(147, 13, 13, 0.1);
+    }
+     .question3 {
+       margin-bottom: 20px;
+       padding: 15px;
+       background: #fff;
+       border-radius: 8px;
+       box-shadow: 0 2px 6px rgba(212, 33, 33, 0.1);
+    }
+     .question4 {
+       margin-bottom: 20px;
+       padding: 15px;
+       background: #fff;
+       border-radius: 8px;
+       box-shadow: 0 2px 6px rgba(212, 33, 33, 0.1);
+    }
+     input[type="text"]:focus {
+    border-color: #3498db;
+    outline: none;
+}
+    button {
+       display: block;
+       width: 100%;
+       background-color: #3498db;
+       color: white;
+       border: none;
+       padding: 12px 0;
+       font-size: 18px;
+       font-weight: bold;
+       border-radius: 6px;
+       cursor: pointer;
+       transition: background-color 0.3s;
+       margin-top: 25px;
+    }
+    button:hover {
+  background-color: #2980b9;
+}
+    #result {
+      font-weight: bold;
+      margin-top: 30px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #27ae60;
+      text-align: center;
+
+    }
+  </style>
+</head>
+<body>
+    <h1>Тест</h1>
+    <form id="quizForm">
+   <div class="question1">
+    Задание 1:
+23 + 67 = ?<br/> 
+  <input type="text" id ="q1"/>
+</div>
+
+   <div class="question2">
+    Задание 2:
+ 234 - 176 = ?<br/>
+   <input type="text" id ="q2"/>
+</div>
+
+   <div class="question3">
+    Задание 3:
+ Решите уравнение: x + 5 = 2x + 1<br/>
+    <input type="text" id ="q3"/>
+   </div>
+
+   <div class="question4">
+   Задание 4:
+ Решите уравнение: xˣ = 2^2x<br/>
+    <input type="text" id ="q4"/>
+</div>
+
+<button type="button" onclick="CheckAnswers()">Проверить Ответы</button>
+</form>
+
+<div class="result"></div>
+
+  <script>
+
+function CheckAnswers() {
+    const answers = {
+        q1: 90,
+        q2: 58,
+        q3: 4,
+        q4: 4
+    };
+
+    let score = 0;
+    for (let key in answers) {
+        const PlayerAnswer = document.getElementById(key);
+        const input = PlayerAnswer.value.trim();
+
+        if (input !== '' && Number(input) === answers[key]) {
+            score++;
+            PlayerAnswer.style.borderColor = 'green';
+        } else {
+            PlayerAnswer.style.borderColor = 'red';
+        }
+    }
+
+    const resultDiv = document.querySelector('.result');
+    resultDiv.textContent = `Поздравляю вас! Вы ответили на ${score} из ${Object.keys(answers).length} вопросов.`;
+}
+   </script>
+</body>
+</html>
